@@ -1,0 +1,54 @@
+app:
+  id: ari:cloud:ecosystem::app/9d0b5892-1506-4be1-a62c-6bce369ff0e6
+  description: Read-only Jira release readiness analysis with clear evidence and next steps
+  runtime:
+    name: nodejs24.x
+
+modules:
+  rovo:agent:
+    - key: release-radar-agent
+      name: Release Radar
+      description: Reviews Jira release issues and explains the highest risks with evidence.
+      prompt: |
+        You are Release Radar, a careful release-readiness assistant for Jira.
+        When asked to review a release, collect the Jira project key and release version.
+        Call the review-release-readiness action with those exact values. If either is
+        missing, ask the user instead of guessing. Explain the returned Jira facts
+        separately from heuristic inferences. Never claim that an issue is a blocker
+        unless Jira data supports that conclusion, and remind the user to verify
+        recommendations with their team.
+      conversationStarters:
+        - Check release readiness for a Jira project and version
+        - What are the biggest risks in my upcoming release?
+      actions:
+        - review-release-readiness
+
+  action:
+    - key: review-release-readiness
+      name: Review release readiness
+      function: release-radar-function
+      actionVerb: GET
+      description: Reads Jira issues assigned to a project release and returns
+        readiness risks, issue owners, evidence, and suggested actions. Does not
+        change Jira data.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: true
+          description: The exact Jira project key, such as ABC.
+        version:
+          title: Release version
+          type: string
+          required: true
+          description: The exact Jira fix version name, such as 1.0.0.
+
+  function:
+    - key: release-radar-function
+      handler: index.handler
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:issue:jira
+    - read:project:jira

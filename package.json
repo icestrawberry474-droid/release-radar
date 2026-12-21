@@ -1,0 +1,25 @@
+{
+  "name": "release-radar",
+  "version": "0.1.0",
+  "description": "Release Radar - Jira Forge app with Rovo agent for release readiness analysis",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "forge build",
+    "deploy": "forge deploy",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/events": "^3.0.13"
+  },
+  "devDependencies": {
+    "@forge/cli": "^14.0.0",
+    "@types/node": "^20.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "private": true
+}
